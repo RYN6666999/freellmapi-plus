@@ -1,4 +1,4 @@
-# llm-failover-proxy
+# freellmapi-plus
 
 輕量級 OpenAI 相容多層 Failover Proxy，專為 **OpenBot / OpenCode 等 Agent 客戶端串接免費 LLM API 池**而打磨。
 
