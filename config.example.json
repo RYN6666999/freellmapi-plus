@@ -1,0 +1,53 @@
+{
+  "default_timeout": 45,
+  "default_ttfb_timeout": 6,
+  "fallback_use_default_model": true,
+  "model_aliases": {},
+  "routes": [
+    {
+      "name": "cerebras-fast",
+      "base_url": "https://api.cerebras.ai/v1",
+      "api_key": "YOUR_CEREBRAS_API_KEY",
+      "default_model": "qwen-3.8-27b",
+      "supports_tools": true
+    },
+    {
+      "name": "groq-fast",
+      "base_url": "https://api.groq.com/openai/v1",
+      "api_key": "YOUR_GROQ_API_KEY",
+      "default_model": "qwen/qwen3.8-27b",
+      "supports_tools": true,
+      "max_tokens_cap": 16384
+    },
+    {
+      "name": "gemini-vision",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "api_key": "YOUR_GEMINI_API_KEY",
+      "default_model": "models/gemini-3-flash-preview",
+      "supports_tools": true,
+      "supports_vision": true
+    },
+    {
+      "name": "nvidia-flash",
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "api_key": "YOUR_NVIDIA_NIM_API_KEY",
+      "default_model": "z-ai/glm-5.3-flash",
+      "supports_tools": true
+    },
+    {
+      "name": "nvidia-vl",
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "api_key": "YOUR_NVIDIA_NIM_API_KEY",
+      "default_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "supports_tools": true,
+      "supports_vision": true
+    },
+    {
+      "name": "openrouter-free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key": "YOUR_OPENROUTER_API_KEY",
+      "default_model": "openrouter/free",
+      "supports_tools": true
+    }
+  ]
+}

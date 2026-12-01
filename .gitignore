@@ -1,0 +1,12 @@
+.venv/
+config.json
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+.env
+.env.*
+cf-worker/.env.secret
+cf-worker/.dev.vars
+cf-worker/.wrangler/
+cf-worker/node_modules/
