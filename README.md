@@ -75,3 +75,22 @@ cp config.example.json config.json
 ### 4. 換路線接力後突發 `400: property 'reasoning_content' is unsupported`
 - **原因**：部分推理模型（如 DeepSeek / NVIDIA）會在歷史訊息附上 `reasoning_content`，切到 Groq 等端點時會被拒絕。
 - **解法**：Proxy 轉發前統一剝除歷史訊息中的 `reasoning_content` 與 `extra_content`。
+
+---
+
+## 實戰 API Key 申請避坑指南（省時間精華）
+
+實測跑 OpenBot / OpenCode 這類高 Token、重 Tool Calling 的 Agent 時，**不需要把市面上所有免費 Key 都申請一輪**，很多申請了也跑不動：
+
+### 真正值得申請（主力必備）
+- **NVIDIA NIM（1 把 Key 通吃多模型）**：最推薦。同時支援長上下文、Tool Calling 與 VL 視覺模型（`glm-5.3-flash`、`minimax-m3.1-flash`、`nemotron-3-ultra`、`nemotron-3.5-super-vl`），是免費池中最穩的主力。
+- **OpenRouter（`openrouter/free`）**：1 把 Key 即可聚合多條免費路線並支援 Tool Calling，適合做中後段備援。
+- **Google Gemini（`gemini-3-flash`）**：看圖能力強，適合獨立接在 `vision` 路線；但若與其他廠牌模型混用同一段 Tool Calling 對話，容易因缺少 `thought_signature` 報 `400`。
+- **Cerebras**：免費額度在線時極快，適合放最前面當高速前鋒；但高頻 Agent 容易快速耗盡額度觸發 `402`。
+
+### 不用浪費時間申請（Agent 場景實測踩雷）
+- **Cloudflare Workers AI**：對 OpenCode / OpenAI 多輪工具訊息格式相容性差，實測頻繁回 `400`（`Type mismatch`），不建議特別申請來接 Agent。
+- **Groq（長對話 Agent 場景）**：免費層的每分鐘輸入上限（ITPM）偏低（例如 `7,000` tokens），Agent 隨便帶入系統提示與工具定義就破萬直接吃 `413`，只適合短問答。
+- **Kilo Gateway / OVHcloud**：本身免 Key 即可當備援，不需要另外註冊申請（其中 OVHcloud 不支援 Tool Calling，僅能純文字墊底）。
+- **其他已淘汰來源**：如零餘額直接 `402`、頻繁 `503` 或 15–20 秒超時的免費聚合站，不建議花時間申請。
+
